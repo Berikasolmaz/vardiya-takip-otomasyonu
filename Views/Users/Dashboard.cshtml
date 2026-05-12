@@ -1,0 +1,278 @@
+﻿@{
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+    var sonIzinler = ViewBag.SonIzinler as List<vardiyatakipotomasyonu.Models.IzinTalebi> ?? new();
+    var bildirimler = ViewBag.Bildirimler as List<vardiyatakipotomasyonu.Models.Bildirim> ?? new();
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+    body {
+        background: linear-gradient(135deg,#eef2ff,#f8fafc);
+    }
+
+    .cardx {
+        background: white;
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        transition: 0.3s;
+        animation: fadeInUp 0.6s ease;
+    }
+
+        .cardx:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+    .box {
+        border-radius: 16px;
+        padding: 18px;
+        transition: 0.3s;
+        animation: fadeIn 0.7s ease;
+        color: #111827;
+        font-weight: 600;
+    }
+
+        .box:hover {
+            transform: scale(1.03);
+        }
+
+    .p1 {
+        background: #dbeafe;
+    }
+
+    .p2 {
+        background: #dcfce7;
+    }
+
+    .p3 {
+        background: #fef3c7;
+    }
+
+    .p4 {
+        background: #ede9fe;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 15px;
+    }
+
+    .item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+    }
+
+    .badge-soft {
+        background: #eef2ff;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+    }
+
+    /* küçük chart */
+    canvas {
+        max-height: 180px !important;
+    }
+
+    /* alt kartlar */
+    .bottom-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .quick {
+        background: white;
+        padding: 16px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        transition: 0.3s;
+        animation: fadeInUp 0.8s ease;
+    }
+
+        .quick:hover {
+            transform: translateY(-6px) rotate(0.3deg);
+        }
+
+    /* animasyonlar */
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+</style>
+
+<div class="container-fluid">
+
+    <!-- TOP -->
+    <div class="row g-3">
+
+        <div class="col-md-3">
+            <div class="box p1">
+                📊 Toplam İzin
+                <h4>@ViewBag.ToplamIzin</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="box p2">
+                ⏳ Bekleyen İzin
+                <h4>@ViewBag.BekleyenIzin</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="box p3">
+                ✔ Onaylanan
+                <h4>@ViewBag.OnaylananIzin</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="box p4">
+                🕒 Bu Ay Vardiya
+                <h4>@ViewBag.BuAyVardiya</h4>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="grid mt-4">
+
+        <!-- LEFT -->
+        <div>
+
+            <!-- GRAPH (KÜÇÜLTÜLDÜ) -->
+            <div class="cardx mb-3">
+                <h6>📊 İzin Dağılımı</h6>
+                <canvas id="chart"></canvas>
+            </div>
+
+            <!-- SON İZİNLER -->
+            <div class="cardx">
+                <h6>📄 Son İzinler</h6>
+
+                @foreach (var x in sonIzinler)
+                {
+                    <div class="item">
+                        <span>@x.IzinTuru</span>
+                        <span class="badge-soft">@x.Durum</span>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div>
+
+            <!-- BİLDİRİMLER -->
+            <div class="cardx mb-3">
+                <h6>🔔 Bildirimler</h6>
+
+                @if (bildirimler.Any())
+                {
+                    foreach (var b in bildirimler)
+                    {
+                        <div class="item">
+                            <span>@b.Baslik</span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted small">Bildirim yok</p>
+                }
+
+            </div>
+
+            <!-- MINI TAKVİM -->
+            <div class="cardx">
+                <h6>📅 Mini Takvim</h6>
+
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <span class="badge bg-primary">Pzt</span>
+                    <span class="badge bg-success">Sal</span>
+                    <span class="badge bg-warning">Çar</span>
+                    <span class="badge bg-info">Per</span>
+                    <span class="badge bg-danger">Cum</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ALT ALAN (DOLU GÖRÜNÜM) -->
+    <div class="bottom-grid">
+
+        <div class="quick">
+            🚀 Hızlı İşlem
+            <hr />
+            <a href="/UserIzin/Create">➕ İzin Talep Et</a>
+        </div>
+
+        <div class="quick">
+            📌 Özet
+            <hr />
+            Toplam İzin: <b>@ViewBag.ToplamIzin</b><br />
+            Bekleyen: <b>@ViewBag.BekleyenIzin</b>
+        </div>
+
+        <div class="quick">
+            👤 Profil
+            <hr />
+            @ViewBag.UserName<br />
+            Kullanıcı Paneli
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const ctx = document.getElementById('chart');
+
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Onaylanan', 'Bekleyen'],
+            datasets: [{
+                data: [@ViewBag.OnaylananIzin, @ViewBag.BekleyenIzin],
+                backgroundColor: ['#22c55e', '#f59e0b']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>

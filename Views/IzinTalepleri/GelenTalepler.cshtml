@@ -1,0 +1,297 @@
+﻿@model List<vardiyatakipotomasyonu.Models.IzinTalebi>
+
+@{
+    ViewData["Title"] = "Gelen İzin Talepleri";
+}
+
+<style>
+
+    body {
+        background: #f4f7fb;
+    }
+
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .modern-card {
+        border: none;
+        border-radius: 24px;
+        background: white;
+        box-shadow: 0 10px 35px rgba(0,0,0,.06);
+        overflow: hidden;
+    }
+
+    .request-item {
+        border-bottom: 1px solid #eef2f7;
+        padding: 24px;
+        transition: .25s;
+    }
+
+        .request-item:hover {
+            background: #f8fafc;
+        }
+
+        .request-item:last-child {
+            border-bottom: none;
+        }
+
+    .person-avatar {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#4f46e5,#7c3aed);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .person-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .mini-text {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .izin-badge {
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-yillik {
+        background: #dbeafe;
+        color: #2563eb;
+    }
+
+    .badge-rapor {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .badge-diger {
+        background: #ede9fe;
+        color: #7c3aed;
+    }
+
+    .status-pill {
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-beklemede {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+    .status-onay {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+    .status-red {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .action-btn {
+        border: none;
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .btn-approve {
+        background: #16a34a;
+        color: white;
+    }
+
+        .btn-approve:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+
+    .btn-reject {
+        background: #dc2626;
+        color: white;
+    }
+
+        .btn-reject:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+    .empty-box {
+        text-align: center;
+        padding: 60px 20px;
+        color: #64748b;
+    }
+
+</style>
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <div class="page-title">
+                📥 Gelen İzin Talepleri
+            </div>
+
+            <div class="text-muted">
+                Personellerin gönderdiği izin taleplerini yönetin
+            </div>
+        </div>
+
+        <div class="bg-white shadow-sm rounded-4 px-4 py-3">
+            <div class="text-muted small">Toplam Talep</div>
+            <div class="fw-bold fs-4">@Model.Count</div>
+        </div>
+
+    </div>
+
+    <div class="modern-card">
+
+        @if (Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                var badgeClass = "badge-diger";
+
+                if ((item.IzinTuru ?? "").Contains("Yıllık"))
+                {
+                    badgeClass = "badge-yillik";
+                }
+                else if ((item.IzinTuru ?? "").Contains("Rapor"))
+                {
+                    badgeClass = "badge-rapor";
+                }
+
+                var statusClass = "status-beklemede";
+
+                if ((item.Durum ?? "") == "Onaylandı")
+                {
+                    statusClass = "status-onay";
+                }
+                else if ((item.Durum ?? "") == "Reddedildi")
+                {
+                    statusClass = "status-red";
+                }
+
+                <div class="request-item">
+
+                    <div class="row align-items-center">
+
+                        <!-- SOL -->
+                        <div class="col-lg-4">
+
+                            <div class="d-flex align-items-center gap-3">
+
+                                <div class="person-avatar">
+                                    @(item.PersonelAdi != null
+                                        ? item.PersonelAdi.Substring(0, 1).ToUpper()
+                                        : "?")
+                                </div>
+
+                                <div>
+
+                                    <div class="person-name">
+                                        @item.PersonelAdi
+                                    </div>
+
+                                    <div class="mini-text">
+                                        📅
+                                        @item.BaslangicTarihi.ToString("dd.MM.yyyy")
+                                        -
+                                        @item.BitisTarihi.ToString("dd.MM.yyyy")
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ORTA -->
+                        <div class="col-lg-4 mt-3 mt-lg-0">
+
+                            <div class="mb-2">
+                                <span class="izin-badge @badgeClass">
+                                    @item.IzinTuru
+                                </span>
+                            </div>
+
+                            <div class="mini-text">
+                                📝 @(string.IsNullOrEmpty(item.Aciklama)
+                                 ? "Açıklama yok"
+                                 : item.Aciklama)
+                            </div>
+
+                        </div>
+
+                        <!-- DURUM -->
+                        <div class="col-lg-2 mt-3 mt-lg-0">
+
+                            <span class="status-pill @statusClass">
+                                @item.Durum
+                            </span>
+
+                        </div>
+
+                        <!-- BUTON -->
+                        <div class="col-lg-2 mt-3 mt-lg-0 text-lg-end">
+
+                            <a class="action-btn btn-approve text-decoration-none"
+                               href="/IzinTalepleri/Onayla/@item.Id">
+                                ✔ Onayla
+                            </a>
+
+                            <a class="action-btn btn-reject text-decoration-none mt-2 mt-lg-0"
+                               href="/IzinTalepleri/Reddet/@item.Id">
+                                ✖ Reddet
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-box">
+
+                <div style="font-size:70px;">
+                    📭
+                </div>
+
+                <h4 class="mt-3">
+                    Henüz izin talebi yok
+                </h4>
+
+                <div>
+                    Personeller yeni talep gönderdiğinde burada görünecek.
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

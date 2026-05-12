@@ -1,0 +1,102 @@
+﻿@model vardiyatakipotomasyonu.Models.IzinTalebi
+
+@{
+    var email = Context.Session.GetString("UserEmail");
+}
+
+<div class="d-flex justify-content-center">
+
+    <form asp-controller="IzinTalepleri"
+          asp-action="Create"
+          method="post"
+          class="p-4 rounded-4 shadow-lg bg-white"
+          style="width: 480px; animation: fadeUp .5s ease;">
+
+        <h4 class="fw-bold text-center mb-4">
+            📅 Yeni İzin Talebi
+        </h4>
+
+        <!-- PERSONEL -->
+        <label class="small text-muted">Personel</label>
+        <input class="form-control mb-2"
+               value="@email"
+               readonly />
+
+        <!-- İZİN TÜRÜ -->
+        <div class="mb-3">
+            <label>İzin Türü</label>
+            <select asp-for="IzinTuru" class="form-control" required>
+                <option value="">Seçiniz</option>
+                <option value="Hastalık İzni">Hastalık İzni</option>
+                <option value="Mazeret İzni">Mazeret İzni</option>
+                <option value="Yıllık İzin">Yıllık İzin</option>
+                <option value="Ücretsiz İzin">Ücretsiz İzin</option>
+            </select>
+        </div>
+
+        <!-- TARİH -->
+        <div class="row g-2 mb-3">
+            <div class="col-6">
+                <label class="small text-muted">Başlangıç</label>
+                <input asp-for="BaslangicTarihi"
+                       type="date"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="col-6">
+                <label class="small text-muted">Bitiş</label>
+                <input asp-for="BitisTarihi"
+                       type="date"
+                       class="form-control"
+                       required />
+            </div>
+        </div>
+
+        <!-- AÇIKLAMA -->
+        <label class="small text-muted">Açıklama</label>
+        <textarea asp-for="Aciklama"
+                  class="form-control mb-3"
+                  rows="3"
+                  placeholder="Opsiyonel açıklama..."></textarea>
+
+        <!-- HIDDEN -->
+        <input type="hidden" asp-for="Durum" value="Beklemede" />
+        <input type="hidden" asp-for="OlusturanKullanici" value="@email" />
+
+        <!-- BUTTON -->
+        <button type="submit"
+                class="btn btn-primary w-100 rounded-3 shadow-sm">
+            🚀 İzin Talebi Gönder
+        </button>
+
+    </form>
+</div>
+
+<style>
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    form {
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+    }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 0.2rem rgba(99,102,241,0.15);
+            border-color: #6366f1;
+        }
+</style>

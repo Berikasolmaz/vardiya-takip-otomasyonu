@@ -1,0 +1,218 @@
+﻿@model List<vardiyatakipotomasyonu.Models.Personel>
+
+<style>
+    body {
+        background: #f8fafc;
+    }
+
+    .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .btn-add {
+        background: #111827;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .stat {
+        background: white;
+        border-radius: 14px;
+        padding: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+
+        .stat h3 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+        gap: 14px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 16px;
+        padding: 14px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        transition: .2s;
+    }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg,#6366f1,#3b82f6);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .name {
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .email {
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+    .tag {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 999px;
+    }
+
+    .ok {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+    .bad {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .info {
+        font-size: 12px;
+        color: #6b7280;
+        margin-top: 8px;
+    }
+
+    .actions {
+        margin-top: 10px;
+        display: flex;
+        gap: 6px;
+    }
+
+        .actions a {
+            flex: 1;
+            text-align: center;
+            padding: 6px;
+            font-size: 11px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+    .edit {
+        background: #facc15;
+        color: #111;
+    }
+
+    .del {
+        background: #ef4444;
+        color: white;
+    }
+</style>
+
+<div class="top">
+    <div class="title">👥 Personel Dashboard</div>
+    <a asp-action="Create" class="btn-add">+ Yeni Personel</a>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+
+    <div class="stat">
+        <div class="text-muted">Toplam</div>
+        <h3>@Model.Count</h3>
+    </div>
+
+    <div class="stat">
+        <div class="text-muted">Aktif</div>
+        <h3>@Model.Count(x => x.Durum == "Aktif")</h3>
+    </div>
+
+    <div class="stat">
+        <div class="text-muted">Gece</div>
+        <h3>@Model.Count(x => x.VardiyaTipi == "Gece")</h3>
+    </div>
+
+    <div class="stat">
+        <div class="text-muted">Departman</div>
+        <h3>@Model.Select(x => x.Departman).Distinct().Count()</h3>
+    </div>
+
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+    @foreach (var item in Model)
+    {
+        <div class="card">
+
+            <div class="row">
+
+                <div class="row" style="gap:10px;">
+                    <div class="avatar">
+                        @(item.AdSoyad?.Substring(0, 1))
+                    </div>
+
+                    <div>
+                        <div class="name">@item.AdSoyad</div>
+                        <div class="email">@item.Email</div>
+                    </div>
+                </div>
+
+                @if (item.Durum == "Aktif")
+                {
+                    <span class="tag ok">Aktif</span>
+                }
+                else
+                {
+                    <span class="tag bad">@item.Durum</span>
+                }
+
+            </div>
+
+            <div class="info">
+                🏢 @item.Departman <br />
+                💼 @item.Pozisyon <br />
+                ⏰ @item.VardiyaTipi
+            </div>
+
+            <div class="actions">
+                <a asp-action="Edit" asp-route-id="@item.Id" class="edit">Düzenle</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="del">Sil</a>
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,65 @@
+﻿@model vardiyatakipotomasyonu.Models.IzinTalebi
+@{
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<div class="d-flex justify-content-center">
+
+    <form asp-controller="UserIzin"
+          asp-action="Create"
+          method="post"
+          class="p-4 shadow-lg rounded-4 bg-white"
+          style="width: 450px;">
+
+        <h4 class="fw-bold text-center mb-3">📅 İzin Talebi Oluştur</h4>
+
+        <!-- PERSONEL -->
+        <input asp-for="PersonelAdi"
+               class="form-control mb-2"
+               placeholder="Ad Soyad"
+               readonly />
+
+        <!-- İZİN TÜRÜ -->
+        <label class="mb-1">İzin Türü</label>
+        <select asp-for="IzinTuru"
+                class="form-select mb-2"
+                required>
+            <option value="">Seçiniz</option>
+            <option value="Yıllık İzin">Yıllık İzin</option>
+            <option value="Hastalık İzni">Hastalık İzni</option>
+            <option value="Mazeret İzni">Mazeret İzni</option>
+            <option value="Ücretsiz İzin">Ücretsiz İzin</option>
+        </select>
+
+        <!-- TARİH -->
+        <div class="row g-2 mb-2">
+            <div class="col-6">
+                <input asp-for="BaslangicTarihi"
+                       type="date"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="col-6">
+                <input asp-for="BitisTarihi"
+                       type="date"
+                       class="form-control"
+                       required />
+            </div>
+        </div>
+
+        <!-- AÇIKLAMA -->
+        <textarea asp-for="Aciklama"
+                  class="form-control mb-3"
+                  placeholder="Açıklama"></textarea>
+
+        <!-- GİZLİ DURUM -->
+        <input type="hidden" asp-for="Durum" value="Beklemede" />
+
+        <button type="submit" class="btn btn-primary w-100">
+            Gönder
+        </button>
+
+    </form>
+
+</div>

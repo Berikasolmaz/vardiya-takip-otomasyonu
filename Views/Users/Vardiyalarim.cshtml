@@ -1,0 +1,142 @@
+﻿@model List<vardiyatakipotomasyonu.Models.Vardiya>
+
+@{
+    ViewData["Title"] = "Vardiyalarım";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+
+    var cevaplar = ViewBag.Cevaplar as List<vardiyatakipotomasyonu.Models.VardiyaCevap>
+                    ?? new List<vardiyatakipotomasyonu.Models.VardiyaCevap>();
+}
+
+<style>
+
+    .vardiya-card {
+        border: 0;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        transition: .2s;
+        padding: 15px;
+    }
+
+        .vardiya-card:hover {
+            transform: translateY(-3px);
+        }
+
+    .cevap-box {
+        margin-top: 10px;
+        padding: 10px;
+        background: #f8fafc;
+        border-radius: 10px;
+    }
+
+    .mini-btn {
+        width: 100%;
+        margin-top: 6px;
+    }
+
+</style>
+
+<div class="container mt-4">
+
+    <h4 class="mb-3">🕒 Vardiyalarım</h4>
+
+    <div class="row">
+
+        @foreach (var v in Model)
+        {
+            var itemCevaplar = cevaplar
+            .Where(x => x.VardiyaId == v.Id)
+            .ToList();
+
+            <div class="col-md-4 mb-3">
+
+                <div class="vardiya-card">
+
+                    <h6 class="fw-bold">@v.VardiyaTipi</h6>
+
+                    <p>📅 @v.Tarih.ToString("dd.MM.yyyy")</p>
+                    <p>⏰ @v.BaslangicSaat - @v.BitisSaat</p>
+
+                    <span class="badge bg-primary">@v.Durum</span>
+
+                    <!-- CEVAPLAR -->
+                    <div class="cevap-box">
+
+                        <b>💬 Cevaplarım</b>
+
+                        @if (itemCevaplar.Any())
+                        {
+                            foreach (var c in itemCevaplar)
+                            {
+                                <div class="mt-2">
+                                    <div class="text-muted small">
+                                        @c.Aciklama
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-muted small">Henüz cevap yok</div>
+                        }
+
+                        <hr />
+
+                        <!-- 🔥 SADE CEVAP FORMU -->
+                        <input type="text"
+                               class="form-control form-control-sm mb-2 aciklama-input"
+                               placeholder="Cevabını yaz..." />
+
+                        <button class="btn btn-success btn-sm mini-btn"
+                                onclick="cevapGonder(this, @v.Id)">
+                            Gönder
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<!-- 🔥 AJAX -->
+<script>
+
+    function cevapGonder(btn, vardiyaId) {
+
+        var box = btn.closest(".cevap-box");
+        var aciklama = box.querySelector(".aciklama-input").value;
+
+        if (!aciklama || aciklama.trim() === "") {
+            alert("Lütfen cevap yaz");
+            return;
+        }
+
+        fetch('/UserVardiya/CevapVer', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                vardiyaId: vardiyaId,
+                aciklama: aciklama
+            })
+        })
+        .then(res => res.json())
+        .then(res => {
+            alert(res.message);
+            if (res.success) {
+                location.reload();
+            }
+        })
+        .catch(() => {
+            alert("Gönderim hatası");
+        });
+
+    }
+</script>

@@ -1,0 +1,143 @@
+﻿@{
+    ViewData["Title"] = "Vardiya Takvimi";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet" />
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+    <div class="card shadow border-0 rounded-4 mb-3">
+
+        <div class="card-header text-white d-flex justify-content-between align-items-center"
+             style="background: linear-gradient(135deg,#6f42c1,#0d6efd);">
+
+            <h4 class="mb-0">📅 Vardiya Takvimi (Admin Panel)</h4>
+
+            <small>Vardiya planlama ve kontrol ekranı</small>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <!-- LEFT INFO PANEL -->
+                <div class="col-md-3">
+
+                    <!-- EXPLANATION -->
+                    <div class="p-3 rounded-4 text-white mb-3"
+                         style="background:#1e1e2d;">
+
+                        <h6>📊 Takvim Ne İşe Yarar?</h6>
+
+                        <ul class="small mb-0">
+                            <li>Personel vardiya planlama</li>
+                            <li>Günlük / haftalık kontrol</li>
+                            <li>Çakışmaları görme</li>
+                            <li>İzin & boş gün yönetimi</li>
+                        </ul>
+
+                    </div>
+
+                    <!-- CLOCK WIDGET -->
+                    <div class="p-3 rounded-4 text-white"
+                         style="background: linear-gradient(135deg,#6f42c1,#0d6efd);">
+
+                        <div class="small opacity-75">Bugün</div>
+
+                        <div id="tDate"></div>
+                        <div id="tTime" class="fw-bold fs-5"></div>
+
+                        <hr class="border-light">
+
+                        <div class="small">
+                            👤 @Context.Session.GetString("UserName")
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CALENDAR -->
+                <div class="col-md-9">
+
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-body">
+
+                            <div id="calendar"></div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- FULLCALENDAR -->
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // 🔥 CANLI SAAT + TARİH
+            function updateClock() {
+
+                const now = new Date();
+
+                document.getElementById("tDate").innerHTML =
+                    "📅 " + now.toLocaleDateString("tr-TR", {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+
+                document.getElementById("tTime").innerHTML =
+                    "🕒 " + now.toLocaleTimeString("tr-TR");
+            }
+
+            setInterval(updateClock, 1000);
+            updateClock();
+
+            // 🔥 FULLCALENDAR
+            var calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
+
+                initialView: 'dayGridMonth',
+                locale: 'tr',
+                height: 650,
+
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,listWeek'
+                },
+
+                eventColor: '#6f42c1',
+                eventDisplay: 'block',
+
+                events: '/Takvim/GetEvents',
+
+                // 🔥 EVENT DETAY
+                eventClick: function(info) {
+
+                    alert(
+                        "📌 Vardiya Detayı\n\n" +
+                        "Başlık: " + info.event.title + "\n" +
+                        "Başlangıç: " + info.event.start
+                    );
+                }
+
+            });
+
+            calendar.render();
+        });
+    </script>
+
+}

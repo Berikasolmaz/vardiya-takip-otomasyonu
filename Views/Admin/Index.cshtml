@@ -1,0 +1,246 @@
+﻿@{
+    Layout = "_Layout";
+
+    var personel = ViewBag.ToplamPersonel ?? 0;
+    var bugunVardiya = ViewBag.BugunVardiya ?? 0;
+    var izinBekleyen = ViewBag.IzinBekleyen ?? 0;
+    var izinOnay = ViewBag.IzinOnay ?? 0;
+    var izinRed = ViewBag.IzinRed ?? 0;
+
+    var sonIzinler = ViewBag.SonIzinler as List<vardiyatakipotomasyonu.Models.IzinTalebi> ?? new();
+    var bugunVardiyalar = ViewBag.BugunVardiyalar as List<vardiyatakipotomasyonu.Models.Vardiya> ?? new();
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+    body {
+        background: #f8fafc;
+    }
+
+    /* CARD */
+    .card {
+        border: 0;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+    /* PASTEL */
+    .p1 {
+        background: #ede9fe;
+    }
+
+    .p2 {
+        background: #dbeafe;
+    }
+
+    .p3 {
+        background: #dcfce7;
+    }
+
+    .p4 {
+        background: #fef3c7;
+    }
+
+    /* ICON */
+    .icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        font-size: 18px;
+    }
+
+    /* HOVER */
+    .card:hover {
+        transform: translateY(-3px);
+        transition: .2s;
+    }
+
+    /* SMALL TEXT */
+    .small {
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+    .chart-box {
+        height: 220px;
+    }
+
+</style>
+
+<div class="container-fluid py-3">
+
+    <!-- TOP CARDS (GERİ GELDİ) -->
+    <div class="row g-3 mb-3">
+
+        <div class="col-md-3">
+            <div class="card p-3 p1">
+                <div class="d-flex align-items-center">
+                    <div class="icon me-3">👥</div>
+                    <div>
+                        <div class="small">Toplam Personel</div>
+                        <h5>@personel</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 p2">
+                <div class="d-flex align-items-center">
+                    <div class="icon me-3">🕒</div>
+                    <div>
+                        <div class="small">Bugün Vardiya</div>
+                        <h5>@bugunVardiya</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 p3">
+                <div class="d-flex align-items-center">
+                    <div class="icon me-3">📩</div>
+                    <div>
+                        <div class="small">Bekleyen İzin</div>
+                        <h5>@izinBekleyen</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 p4">
+                <div class="d-flex align-items-center">
+                    <div class="icon me-3">📊</div>
+                    <div>
+                        <div class="small">Onay / Red</div>
+                        <h5>@izinOnay / @izinRed</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="row g-3">
+
+        <!-- SMALL CHART (FIXED) -->
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h6>📊 Vardiya Dağılımı</h6>
+                <div class="chart-box">
+                    <canvas id="chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- SON İZİN -->
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h6>📩 Son İzinler</h6>
+
+                @foreach (var x in sonIzinler)
+                {
+                    <div class="d-flex justify-content-between border-bottom py-2 small">
+                        <span>@x.IzinTuru</span>
+                        <span>@x.Durum</span>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+        <!-- BUGÜN VARDİYA -->
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h6>🕒 Bugünkü Vardiyalar</h6>
+
+                @foreach (var v in bugunVardiyalar)
+                {
+                    <div class="border-bottom py-2 small">
+                        <b>@v.PersonelAdi</b>
+                        <div class="text-muted">Vardiya kaydı</div>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ALT PANEL (DAHA GERÇEK ADMIN HİSSİ) -->
+    <div class="row g-3 mt-2">
+
+        <!-- SYSTEM STATUS -->
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6>📈 Sistem Durumu</h6>
+
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between small">
+                        <span>Personel Kullanımı</span><b>@personel%</b>
+                    </div>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-primary" style="width:@personel%"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between small">
+                        <span>İzin Yükü</span><b>@izinBekleyen%</b>
+                    </div>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-warning" style="width:@izinBekleyen%"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between small">
+                        <span>Vardiya Doluluk</span><b>@bugunVardiya%</b>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" style="width:@bugunVardiya%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- QUICK INFO -->
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6>⚡ Hızlı Bilgiler</h6>
+
+                <div class="mt-3 small">
+                    <div>📌 Aktif Sistem: <b>Çalışıyor</b></div>
+                    <div>📌 Son Güncelleme: <b>Şimdi</b></div>
+                    <div>📌 Bekleyen İşlem: <b>@izinBekleyen izin</b></div>
+                    <div>📌 Bugün İşlenen Vardiya: <b>@bugunVardiya</b></div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    new Chart(document.getElementById("chart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Sabah","Öğle","Gece"],
+            datasets: [{
+                data: [@ViewBag.Sabah, @ViewBag.Ogle, @ViewBag.Gece],
+                backgroundColor: ["#a78bfa","#60a5fa","#34d399"]
+            }]
+        },
+        options:{
+            cutout:"80%",
+            maintainAspectRatio:false
+        }
+    });
+</script>

@@ -1,0 +1,162 @@
+﻿@model vardiyatakipotomasyonu.Models.Personel
+
+<style>
+    body {
+        background: #f9fafb;
+        font-family: system-ui;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: 40px auto;
+    }
+
+    .header {
+        margin-bottom: 20px;
+    }
+
+    .title {
+        font-size: 26px;
+        font-weight: 800;
+        color: #111827;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 4px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 5px;
+    }
+
+    input, select {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        font-size: 13px;
+        outline: none;
+    }
+
+        input:focus, select:focus {
+            border-color: #111827;
+        }
+
+    .full {
+        grid-column: span 2;
+    }
+
+    .btn {
+        margin-top: 15px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background: #111827;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .btn:hover {
+            opacity: .9;
+        }
+</style>
+
+<div class="container">
+
+    <div class="header">
+        <div class="title">Yeni Personel</div>
+        <div class="subtitle">Sisteme yeni çalışan ekleyin ve vardiya atamalarını başlatın</div>
+    </div>
+
+    <div class="card">
+
+        <form method="post">
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Ad Soyad</label>
+                    <input asp-for="AdSoyad" />
+                </div>
+
+                <div class="field">
+                    <label>E-posta</label>
+                    <input asp-for="Email" />
+                </div>
+
+                <div class="field">
+                    <label>Telefon</label>
+                    <input asp-for="Telefon" />
+                </div>
+
+                <div class="field">
+                    <label>Departman</label>
+                    <select asp-for="Departman">
+                        <option>İnsan Kaynakları</option>
+                        <option>Muhasebe</option>
+                        <option>Operasyon</option>
+                        <option>Bilgi İşlem</option>
+                        <option>Satış</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Pozisyon</label>
+                    <select asp-for="Pozisyon">
+                        <option>Yönetici</option>
+                        <option>Müdür</option>
+                        <option>Uzman</option>
+                        <option>Personel</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Vardiya</label>
+                    <select asp-for="VardiyaTipi">
+                        <option>Sabah</option>
+                        <option>Öğlen</option>
+                        <option>Gece</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label>İşe Başlama Tarihi</label>
+                    <input asp-for="IseBaslamaTarihi" type="date" />
+                </div>
+
+            </div>
+
+            <button class="btn">
+                Personeli Kaydet
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

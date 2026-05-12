@@ -1,0 +1,194 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giriş Yap</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .role-card {
+            border: 2px solid #eee;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+            .role-card i {
+                font-size: 22px;
+            }
+
+            .role-card:hover {
+                border-color: #7c3aed;
+            }
+
+            .role-card.active {
+                border-color: #7c3aed;
+                background: #f3f0ff;
+            }
+
+        .form-control {
+            border-radius: 10px;
+            height: 45px;
+        }
+
+        .btn-login {
+            background: #7c3aed;
+            border-radius: 10px;
+            height: 45px;
+            font-weight: 600;
+            color: white;
+            border: none;
+        }
+
+            .btn-login:hover {
+                background: #6d28d9;
+            }
+
+        .input-group {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+            z-index: 10;
+        }
+
+        .error-box {
+            background: #ffe5e5;
+            border-left: 4px solid #dc3545;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #b02a37;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h4 class="text-center fw-bold mb-4">Giriş Yap</h4>
+
+        <form id="loginForm" method="post" asp-controller="Account" asp-action="Login" onsubmit="return validateForm()">
+
+            <!-- ROLE SELECTION -->
+            <div class="row mb-3">
+                <div class="col-6">
+                    <div class="role-card" id="roleAdmin" onclick="selectRole('Admin', this)">
+                        <i class="bi bi-shield-lock"></i>
+                        <div>Admin</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="role-card" id="roleUser" onclick="selectRole('User', this)">
+                        <i class="bi bi-person"></i>
+                        <div>Kullanıcı</div>
+                    </div>
+                </div>
+            </div>
+
+            <input type="hidden" id="roleInput" name="role" />
+
+            <!-- ERROR DISPLAY -->
+            @if (ViewBag.Error != null)
+            {
+                <div class="error-box mb-3">
+                    <i class="bi bi-exclamation-triangle-fill"></i> @ViewBag.Error
+                </div>
+            }
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+                <input type="email" name="email" class="form-control" placeholder="E-posta" required />
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="mb-3 input-group">
+                <input type="password" id="password" name="sifre" class="form-control" placeholder="Şifre" required />
+                <i class="bi bi-eye password-toggle" onclick="togglePassword()"></i>
+            </div>
+
+            <!-- LOGIN BUTTON -->
+            <button type="submit" id="loginBtn" class="btn btn-login w-100">
+                Giriş Yap
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="/Account/Register" class="text-decoration-none" style="color: #7c3aed;">Hesap oluştur</a>
+        </div>
+    </div>
+
+    <script>
+        function selectRole(role, element) {
+            document.getElementById("roleInput").value = role;
+            document.querySelectorAll(".role-card").forEach(card => {
+                card.classList.remove("active");
+            });
+            element.classList.add("active");
+        }
+
+        function togglePassword() {
+            const input = document.getElementById("password");
+            const icon = event.target;
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace("bi-eye", "bi-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.replace("bi-eye-slash", "bi-eye");
+            }
+        }
+
+        function validateForm() {
+            const role = document.getElementById("roleInput").value;
+            if (!role) {
+                alert("Lütfen bir rol (Admin veya Kullanıcı) seçiniz!");
+                return false;
+            }
+
+            const btn = document.getElementById("loginBtn");
+            // Küçük bir gecikmeyle disable yapıyoruz ki POST işlemi başlasın
+            setTimeout(function() {
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Giriş yapılıyor...';
+                btn.disabled = true;
+            }, 10);
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>

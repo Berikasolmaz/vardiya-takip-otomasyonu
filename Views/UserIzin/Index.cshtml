@@ -1,0 +1,35 @@
+﻿@model List<vardiyatakipotomasyonu.Models.IzinTalebi>
+
+@{
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">Henüz izin talebiniz yok.</div>
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>İzin Türü</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.IzinTuru</td>
+                    <td>@item.BaslangicTarihi.ToShortDateString()</td>
+                    <td>@item.BitisTarihi.ToShortDateString()</td>
+                    <td>@item.Durum</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

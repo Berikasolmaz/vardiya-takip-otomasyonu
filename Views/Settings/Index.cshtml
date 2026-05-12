@@ -1,0 +1,88 @@
+﻿@model vardiyatakipotomasyonu.Models.SystemSettings
+
+<div class="container-fluid">
+
+    <div class="row g-4">
+
+        <!-- SOL FORM -->
+        <div class="col-md-7">
+
+            <div class="card shadow border-0 rounded-4 p-4">
+
+                <h3 class="fw-bold">⚙ Sistem Ayarları</h3>
+                <p class="text-muted">Vardiya sistemi yapılandırma paneli</p>
+
+                <form asp-action="Save" method="post">
+
+                    <label class="form-label mt-2">Firma Adı</label>
+                    <input asp-for="FirmaAdi" class="form-control" />
+
+                    <label class="form-label mt-3">Çalışma Saatleri</label>
+                    <input asp-for="CalismaSaati" class="form-control" placeholder="08:00 - 18:00" />
+
+                    <div class="row mt-3">
+
+                        <div class="col">
+                            <label>Başlangıç</label>
+                            <input asp-for="DefaultBaslangic" type="time" class="form-control" />
+                        </div>
+
+                        <div class="col">
+                            <label>Bitiş</label>
+                            <input asp-for="DefaultBitis" type="time" class="form-control" />
+                        </div>
+
+                    </div>
+
+                    <label class="mt-3">Haftalık Çalışma</label>
+                    <select asp-for="HaftalikGun" class="form-select">
+                        <option value="5">5 Gün</option>
+                        <option value="6">6 Gün</option>
+                    </select>
+
+                    <div class="form-check form-switch mt-3">
+                        <input asp-for="OtomatikVardiya" class="form-check-input" />
+                        <label>Otomatik Vardiya Oluştur</label>
+                    </div>
+
+                    <button class="btn btn-primary w-100 mt-3">
+                        Kaydet
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- SAĞ DASHBOARD -->
+        <div class="col-md-5">
+
+            <div class="card shadow border-0 rounded-4 p-3 mb-3">
+                <h6>📊 Sistem Durumu</h6>
+                <hr>
+                <p>👥 Kullanıcı: <b>@ViewBag.UserCount</b></p>
+                <p>📅 Vardiya: <b>@ViewBag.VardiyaCount</b></p>
+                <p>⏳ İzin Talepleri: <b>@ViewBag.BekleyenIzin</b></p>
+                <p>🟢 Aktif Vardiya: <b>@ViewBag.AktifVardiya</b></p>
+            </div>
+
+            <div class="card shadow border-0 rounded-4 p-3 mb-3">
+                <h6>⚡ Sistem Bilgisi</h6>
+                <small>
+                    Bu panel tüm vardiya sistemini kontrol eder.
+                    Yapılan değişiklikler anında sisteme yansır.
+                </small>
+            </div>
+
+            <div class="card shadow border-0 rounded-4 p-3">
+                <h6>🏢 Firma</h6>
+                <p><b>@Model.FirmaAdi</b></p>
+                <p class="text-muted">@Model.CalismaSaati</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

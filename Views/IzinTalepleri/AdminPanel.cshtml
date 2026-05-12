@@ -1,0 +1,28 @@
+﻿@model List<vardiyatakipotomasyonu.Models.IzinTalebi>
+<h3>İzin Talepleri (Admin)</h3>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Personel</th>
+        <th>Tür</th>
+        <th>Tarih</th>
+        <th>Durum</th>
+        <th>İşlem</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.PersonelAdi</td>
+            <td>@item.IzinTuru</td>
+            <td>@item.BaslangicTarihi.ToShortDateString()</td>
+            <td>@item.Durum</td>
+            <td>
+                <a href="/IzinTalepleri/Onayla/@item.Id" class="btn btn-success btn-sm">Onayla</a>
+                <a href="/IzinTalepleri/Reddet/@item.Id" class="btn btn-danger btn-sm">Reddet</a>
+            </td>
+        </tr>
+    }
+
+</table>

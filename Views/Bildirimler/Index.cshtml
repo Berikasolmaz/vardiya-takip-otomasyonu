@@ -1,0 +1,182 @@
+﻿@model List<vardiyatakipotomasyonu.Models.Bildirim>
+
+@{
+    Layout = "_Layout";
+}
+
+<style>
+
+    body {
+        background: linear-gradient(135deg, #fdfbff, #f1f7ff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .header-box {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 18px;
+        padding: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        transition: .3s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+    .notif-card {
+        background: white;
+        border-radius: 18px;
+        padding: 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+        transition: .3s;
+        border-left: 6px solid transparent;
+    }
+
+        .notif-card:hover {
+            transform: translateY(-3px);
+        }
+
+    .unread {
+        border-left-color: #fbbf24;
+        background: #fffdf5;
+    }
+
+    .read {
+        opacity: .75;
+        background: #f9fafb;
+    }
+
+    .badge-soft {
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        background: #eef2ff;
+        color: #4f46e5;
+    }
+
+    .btn-soft {
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+
+    .btn-group-custom a {
+        margin-right: 6px;
+        margin-bottom: 6px;
+    }
+
+</style>
+
+<div class="container-fluid py-3">
+
+    <!-- HEADER -->
+    <div class="header-box">
+        <h4 class="mb-1">📢 Bildirim Merkezi</h4>
+        <small class="text-muted">Tüm bildirimlerinizi buradan takip edebilirsiniz</small>
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="stat-card text-center">
+                <h6 class="text-muted">Toplam</h6>
+                <h3>@ViewBag.Toplam</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card text-center">
+                <h6 class="text-warning">Okunmamış</h6>
+                <h3 style="color:#f59e0b">@ViewBag.Okunmamis</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card text-center">
+                <h6 class="text-success">Okunan</h6>
+                <h3 style="color:#22c55e">@ViewBag.Okunan</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FILTER BUTTONS -->
+    <div class="btn-group-custom mb-3">
+
+        <a asp-action="TumunuOkunduYap" class="btn btn-success btn-soft">✔ Hepsini Okundu Yap</a>
+        <a asp-action="Temizle" class="btn btn-danger btn-soft">🗑 Temizle</a>
+
+        <a asp-action="Index" class="btn btn-outline-dark btn-soft">Tümü</a>
+        <a asp-action="Index" asp-route-tip="İzin" class="btn btn-outline-primary btn-soft">İzin</a>
+        <a asp-action="Index" asp-route-tip="Vardiya" class="btn btn-outline-secondary btn-soft">Vardiya</a>
+        <a asp-action="Index" asp-route-tip="Kullanici" class="btn btn-outline-success btn-soft">Kullanıcı</a>
+
+    </div>
+
+    <!-- LIST -->
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="notif-card @(item.Okundu ? "read" : "unread")">
+
+                <div class="d-flex justify-content-between">
+
+                    <div>
+
+                        <div class="fw-bold mb-1">
+                            ✉ @item.Baslik
+                        </div>
+
+                        <div class="text-muted small mb-1">
+                            @item.Mesaj
+                        </div>
+
+                        <small class="text-muted">
+                            🕒 @item.Tarih.ToString("dd.MM.yyyy HH:mm")
+                        </small>
+
+                    </div>
+
+                    <div class="text-end">
+
+                        <span class="badge-soft">
+                            @item.Tip
+                        </span>
+
+                        @if (!item.Okundu)
+                        {
+                            <div class="mt-2">
+                                <a asp-action="OkunduYap"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm btn-soft">
+                                    Okundu
+                                </a>
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="notif-card text-center text-muted">
+            📭 Bildirim bulunamadı
+        </div>
+    }
+
+</div>

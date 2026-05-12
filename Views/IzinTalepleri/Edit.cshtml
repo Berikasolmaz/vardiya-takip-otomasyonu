@@ -1,0 +1,47 @@
+﻿@model vardiyatakipotomasyonu.Models.IzinTalebi
+
+<div class="card shadow rounded-4 p-4">
+    <h3 class="mb-4">İzin Talebi Güncelle</h3>
+
+    <form method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label>Personel Adı</label>
+            <input asp-for="PersonelAdi" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>İzin Türü</label>
+            <input asp-for="IzinTuru" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Başlangıç Tarihi</label>
+            <input asp-for="BaslangicTarihi" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Bitiş Tarihi</label>
+            <input asp-for="BitisTarihi" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Açıklama</label>
+            <textarea asp-for="Aciklama" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Durum</label>
+            <select asp-for="Durum" class="form-control">
+                <option>Bekliyor</option>
+                <option>Onaylandı</option>
+                <option>Reddedildi</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary">Güncelle</button>
+        <a asp-action="Index" class="btn btn-secondary">Geri</a>
+    </form>
+</div>
